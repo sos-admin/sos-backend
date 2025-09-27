@@ -1,11 +1,12 @@
 import mongoose from 'mongoose';
-import { MONGO_URI, MONGO_DB_NAME } from '../secrets';
-import logger from './logger';
+
+import logger from '../config/logger';
+import SECRETS from '../constants/config/secrets';
 
 export const connectToDatabase = async (): Promise<void> => {
   try {
-    await mongoose.connect(MONGO_URI!, {
-      dbName: MONGO_DB_NAME!,
+    await mongoose.connect(SECRETS.DATABASE_URL, {
+      dbName: SECRETS.DATABASE_NAME
     });
     logger.info('Database connected successfully !');
   } catch (error) {

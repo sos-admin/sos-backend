@@ -36,3 +36,11 @@ coverage/
 .DS_Store
 Thumbs.db
 
+# Ignoring to avoid os related issues
+pnpm-lock.yaml
+
+# Ignore logs
+/logs
+
+# Ignore environment secrets
+.env.dev

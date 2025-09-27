@@ -1,19 +1,29 @@
-import app from './app';
-import { PORT } from './secrets';
-import { connectToDatabase } from './utils/database';
-import logger from './utils/logger';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express from 'express';
 
-async function start() {
-  try {
-    await connectToDatabase();
+import corsOptions from './config/corsOptions';
+import logger from './config/logger';
+import SECRETS from './constants/config/secrets';
+import globalErrorHandlerMiddleware from './middlewares/config/globalErrorHandler';
+import { configureRequestLogging } from './middlewares/config/requestLogging';
+import { connectToDatabase } from './utils/databaseConnection';
+import validateSecrets from './validators/config/secretValidator';
 
-    app.listen(PORT, () => {
-      logger.info(`Server running on http://localhost:${PORT}`);
-    });
-  } catch (err) {
-    logger.error('Failed to start server', err);
-    process.exit(1);
-  }
-}
+const app = express();
 
-start();
+validateSecrets();
+
+app.use(express.json());
+app.use(cookieParser());
+app.use(cors(corsOptions));
+
+void connectToDatabase();
+
+configureRequestLogging(app);
+
+app.use(globalErrorHandlerMiddleware);
+
+app.listen(SECRETS.PORT, () => {
+  logger.info(`Started Your Application on Port ${SECRETS.PORT}`);
+});

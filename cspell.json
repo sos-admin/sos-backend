@@ -1,0 +1,16 @@
+{
+  "ignorePaths": [
+    ".next",
+    ".vscode",
+    ".git/objects",
+    ".vscode-insiders",
+    "node_modules",
+    "vscode-extension",
+    "TestResults",
+    "pnpm-lock.yaml",
+    "package.json",
+    ".gitignore"
+  ],
+  "ignoreRegExpList": [],
+  "words": ["Barabari", "Barbari"]
+}
