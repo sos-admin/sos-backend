@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import MongooseDelete from 'mongoose-delete';
 
 import { GENDERS, STATES, USER_ROLES, USER_TYPES } from '../../constants/auth/constants';
 import { COLLECTION_NAMES } from '../../constants/config/collectionNames';
@@ -79,5 +80,7 @@ const userModelSchema = new Schema<IUserDocument>(
   },
   { timestamps: true }
 );
+
+userModelSchema.plugin(MongooseDelete, { overrideMethods: 'all' });
 
 export const User = mongoose.model<IUserDocument>(COLLECTION_NAMES.USER, userModelSchema);
